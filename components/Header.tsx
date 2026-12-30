@@ -16,7 +16,7 @@ export function Header({ lang }: { lang: Lang }) {
 
   return (
     <HeaderShell>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 transition-[padding] duration-500 group-data-[plein=true]:py-2.5 sm:px-6">
+      <div className="verre mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full px-4 py-2.5 transition-[padding,background-color] duration-500 group-data-[plein=true]:py-2 sm:px-6">
         <a href={l(lang)} className="flex items-center gap-3" aria-label={`House of Falacha, ${t.common.home}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/lotus.png" alt="" width={207} height={153} className="h-9 w-auto" />
@@ -40,7 +40,7 @@ export function Header({ lang }: { lang: Lang }) {
           <CartLink />
           <details className="relative">
             <summary className="btn btn-contour cursor-pointer list-none px-4 py-2">{t.common.menu}</summary>
-            <div className="absolute right-0 mt-2 w-60 border border-or/50 bg-blanc py-2 shadow-lg">
+            <div className="verre verre-fort absolute right-0 mt-3 w-64 overflow-hidden rounded-[1.75rem] py-2">
               {nav.map((item) => (
                 <a key={item.href} href={item.href} className="block px-5 py-3 hover:bg-lin">
                   {item.label}

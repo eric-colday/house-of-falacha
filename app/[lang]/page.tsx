@@ -4,7 +4,7 @@ import { Lotus } from "@/components/Logo";
 import { ProductVisual } from "@/components/ProductVisual";
 import { TikTokFeed } from "@/components/TikTokFeed";
 import { boutiqueOuverte, formatDate, formatPrice, products, workshops } from "@/lib/catalog";
-import { partners, photosMaison, site } from "@/lib/content";
+import { partners, photosMaison, site, whatsappLink } from "@/lib/content";
 import { getDict, isLang, l, locale } from "@/lib/i18n";
 
 function Titre({ lignes, className = "" }: { lignes: [string, string, string]; className?: string }) {
@@ -158,7 +158,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </h2>
             <div className="flex flex-wrap gap-3">
               <a href={l(lang, "/galerie")} className="btn btn-or">{h.tiktokGallery}</a>
-              <a href={site.tiktok} target="_blank" rel="noreferrer" className="btn border-or-clair text-ivoire hover:bg-ivoire hover:text-nuit">
+              <a href={site.tiktok} target="_blank" rel="noreferrer" className="btn btn-contour">
                 {t.common.follow} {site.tiktokHandle}
               </a>
             </div>
@@ -179,7 +179,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <span data-r="mask" className="mt-8 block rounded-[2rem_0.25rem_2rem_0.25rem]"><img src={photosMaison.solidarite} alt="" loading="lazy" className="aspect-[3/2] w-full max-w-full object-cover" /></span>
           <p className="mt-6 max-w-md text-lg text-ardoise">{h.charityText}</p>
-          <a href={site.whatsapp} className="btn btn-contour mt-8">{h.charityCta}</a>
+          <a href={whatsappLink(lang)} className="btn btn-contour mt-8">{h.charityCta}</a>
         </div>
       </section>
 
@@ -211,7 +211,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <Titre lignes={h.contactTitle} />
           <div className="min-w-0">
             <p className="text-lg text-ardoise">{h.contactText}</p>
-            <a href={site.whatsapp} className="mt-5 block text-[clamp(2rem,5vw,3.6rem)] font-light text-or-fonce hover:text-marine">
+            <a href={whatsappLink(lang)} className="mt-5 block text-[clamp(2rem,5vw,3.6rem)] font-light text-or-fonce hover:text-marine">
               {site.phone}
             </a>
             <p className="mt-3 break-all text-lg">{site.email}</p>

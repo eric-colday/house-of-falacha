@@ -78,8 +78,14 @@ Accueil, Workshops, Boutique, Cours perso, Galerie, À propos, Panier, Merci —
 - Parcours : collaboration avec SD Factory depuis mai 2026, pour le bien-être des jeunes par le sport (danse) et des ateliers de peinture.
 - 2 photos de la visite de l'orphelinat (`orphelinat-enfants.jpg`, `orphelinat-equipe.jpg`).
 
+## Reçu de David (29 déc. 2026, WhatsApp)
+- Le workshop est le samedi 6 mars 2027 (et non le 7) : date corrigée partout, id `afro-urban-2027-03-06`.
+- Section de présentation des coachs retirée de la page À propos.
+- Tous les liens WhatsApp ouvrent la discussion avec un message déjà écrit, dans la langue de la page (`whatsappLink` dans `lib/content.ts`).
+- Style « verre » inspiré du design Apple 2025 (Liquid Glass) : en-tête en capsule flottante, boutons, sélecteur de langue, menu, cartes et formulaire (classe `.verre` dans `app/globals.css`).
+
 ## À compléter avec David
 - Prix et stock de chaque t-shirt (dans `data/catalog.json`, puis `boutiqueOuverte: true`).
 - Prix de chaque entrée du workshop et nombre de places (pour ouvrir les réservations ; aujourd'hui une seule réservation par événement, les deux types d'entrée demanderont deux billets dans le code).
 - Créer le compte Stripe avec sibafeuedavid@gmail.com et brancher les clés sur Vercel.
-- Photos des coachs ; validation du texte À propos.
+- Validation du texte À propos.

@@ -24,7 +24,7 @@ export function LangSwitch() {
   const [, , slug = "", ...rest] = pathname.split("/");
   const target = (code: Lang) => `${l(code, slug ? `/${routeKey(slug)}` : "/")}${rest.length ? `/${rest.join("/")}` : ""}`;
   return (
-    <div className="flex items-center rounded-full border border-or/50 p-0.5 text-xs font-medium" role="group" aria-label="Langue / Lingua / Language">
+    <div className="verre flex items-center rounded-full p-0.5 text-xs font-medium" role="group" aria-label="Langue / Lingua / Language">
       {langs.map((code) => (
         <a
           key={code}

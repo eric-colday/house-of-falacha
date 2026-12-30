@@ -1,6 +1,13 @@
 // Données fixes de la maison (non traduites). Les textes sont dans lib/i18n.ts.
 // Sources : TikTok @house.of.falacha et messages WhatsApp de David (30 oct. 2026).
 
+/** Message déjà écrit quand on ouvre WhatsApp depuis le site (demande de David, 29 déc. 2026). */
+const messageWhatsapp = {
+  fr: "Bonjour, je viens du site House of Falacha et j'aimerais avoir quelques informations.",
+  it: "Ciao, vengo dal sito di House of Falacha e vorrei avere qualche informazione.",
+  en: "Hello, I'm coming from the House of Falacha website and I'd like some information.",
+};
+
 export const site = {
   name: "House of Falacha",
   short: "H.O.F Academy",
@@ -18,14 +25,6 @@ export const site = {
 /** Sponsors communiqués par David. */
 export const partners = ["La_ProceduR", "Visora", "Destroy Party", "TheOldDreams", "Bahamshez"];
 
-/** Fondateur et coachs (Visora est le studio photo/vidéo partenaire, pas un coach). */
-export const equipe = [
-  { name: "David", role: "founder" as const, photo: "/galerie/equipe-tshirt-falacha.jpg" },
-  { name: "The Ryan", role: "coach" as const },
-  { name: "Lady Brown", role: "coach" as const },
-  { name: "Caporal237", role: "coach" as const },
-];
-
 /** Photos envoyées par David. Toutes les photos et vidéos sont de Visora. */
 export const photosMaison = {
   hero: "/galerie/photo-de-groupe.jpg",
@@ -40,3 +39,6 @@ export const photosMaison = {
     "/galerie/choregraphie-groupe.jpg",
   ],
 };
+
+/** Lien WhatsApp avec le message pré-rempli dans la langue de la page. */
+export const whatsappLink = (lang: "fr" | "it" | "en") => `${site.whatsapp}?text=${encodeURIComponent(messageWhatsapp[lang])}`;

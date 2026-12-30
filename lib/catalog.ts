@@ -79,7 +79,7 @@ export function formatPrice(cents: number, lang: Lang = "fr") {
   return new Intl.NumberFormat(locale(lang), { style: "currency", currency: currency.toUpperCase() }).format(cents / 100);
 }
 
-/** « Dimanche 7 mars 2027 » / « Domenica 7 marzo 2027 » : majuscule sur le premier mot seulement. */
+/** « Samedi 6 mars 2027 » / « Sabato 6 marzo 2027 » : majuscule sur le premier mot seulement. */
 export function formatDate(iso: string, lang: Lang = "fr") {
   const s = new Intl.DateTimeFormat(locale(lang), { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(
     new Date(`${iso}T12:00:00`),

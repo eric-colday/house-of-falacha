@@ -32,7 +32,7 @@ export function CoursPersoForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-[2.5rem_0.4rem_2.5rem_0.4rem] border border-or/50 bg-lin p-10">
+      <div className="verre rounded-[2rem] p-10">
         <p className="lettrage text-3xl text-or-fonce">{f.sentTitle}</p>
         <p className="mt-3 text-lg">{f.sentText}</p>
       </div>
@@ -40,7 +40,7 @@ export function CoursPersoForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5 rounded-[2.5rem_0.4rem_2.5rem_0.4rem] border border-or/50 bg-lin p-5 sm:grid-cols-2 sm:p-8">
+    <form onSubmit={onSubmit} className="grid gap-5 verre rounded-[2rem] p-5 sm:grid-cols-2 sm:p-8">
       <div>
         <label htmlFor="firstname" className={label}>{f.firstname}</label>
         <input id="firstname" name="firstname" required autoComplete="given-name" className={field} />

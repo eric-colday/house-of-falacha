@@ -55,7 +55,7 @@ export default function Panier() {
             <span className="text-4xl font-light tabular-nums">{formatPrice(total, lang)}</span>
           </div>
 
-          <p className="mt-6 rounded-[1.5rem_0.3rem_1.5rem_0.3rem] bg-lin p-5 text-ardoise">
+          <p className="mt-6 verre rounded-[1.5rem] p-5 text-ardoise">
             <strong className="font-medium text-marine">{t.shop.retraitTitle}</strong> {t.shop.retraitText}
           </p>
 

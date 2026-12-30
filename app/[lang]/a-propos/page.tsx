@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/Hero";
 import { Lotus } from "@/components/Logo";
-import { equipe, partners, photosMaison, site } from "@/lib/content";
+import { partners, photosMaison, site, whatsappLink } from "@/lib/content";
 import { getDict, isLang, l } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -80,29 +80,6 @@ export default async function APropos({ params }: { params: Promise<{ lang: stri
         </div>
       </section>
 
-      {/* ÉQUIPE */}
-      <section className="border-t border-or/40 bg-lin">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
-          <div className="grid gap-6 md:grid-cols-2 md:items-end">
-            <Titre lignes={a.equipeTitle} />
-            <p className="max-w-md text-lg text-ardoise">{a.equipeText}</p>
-          </div>
-          <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-            {equipe.map((m) => (
-              <li key={m.name}>
-                <div className="relative flex aspect-square w-full max-w-full items-center justify-center overflow-hidden rounded-[3rem_0.5rem_3rem_0.5rem] bg-blanc">
-                  <div className="cotes absolute inset-0 opacity-50" />
-                  <span className="relative text-6xl font-light text-or-fonce">{m.name.charAt(0)}</span>
-                </div>
-                <p className="mt-4 text-lg font-medium">{m.name}</p>
-                <p className="text-ardoise">{m.role === "founder" ? a.founder : a.coach}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-10 max-w-2xl text-ardoise">{a.visora}</p>
-        </div>
-      </section>
-
       {/* PARCOURS */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
         <div className="grid gap-12 md:grid-cols-[1fr_1.4fr]">
@@ -137,7 +114,7 @@ export default async function APropos({ params }: { params: Promise<{ lang: stri
             <p className="max-w-xl text-2xl font-light">{a.join}</p>
             <div className="flex flex-wrap gap-3">
               <a href={l(lang, "/workshops")} className="btn btn-marine">{a.joinCta}</a>
-              <a href={site.whatsapp} className="btn btn-contour">{t.common.writeUs}</a>
+              <a href={whatsappLink(lang)} className="btn btn-contour">{t.common.writeUs}</a>
             </div>
           </div>
           <p className="mt-10 text-sm text-ardoise">{t.common.photoCredit}</p>

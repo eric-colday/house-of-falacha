@@ -4,7 +4,7 @@ import { Hero } from "@/components/Hero";
 import { Lotus } from "@/components/Logo";
 import { ReserveWorkshop } from "@/components/ReserveWorkshop";
 import { formatDate, formatPrice, workshopSku, workshops } from "@/lib/catalog";
-import { site } from "@/lib/content";
+import { site, whatsappLink } from "@/lib/content";
 import { getDict, isLang, l, locale } from "@/lib/i18n";
 import { getStock } from "@/lib/stock";
 
@@ -26,7 +26,7 @@ export default async function Workshops({ params }: { params: Promise<{ lang: st
 
   return (
     <>
-      <Hero crumbs={[{ label: t.common.home, href: l(lang) }, { label: t.nav.workshops }]} eyebrow={t.heros.workshops.eyebrow} lignes={t.heros.workshops.lignes} intro={e.heroText} photo="/galerie/workshop-salle.jpg" focus="50% 40%" discover={t.heros.discover} ctas={[{ href: site.whatsapp, label: e.notify }]} />
+      <Hero crumbs={[{ label: t.common.home, href: l(lang) }, { label: t.nav.workshops }]} eyebrow={t.heros.workshops.eyebrow} lignes={t.heros.workshops.lignes} intro={e.heroText} photo="/galerie/workshop-salle.jpg" focus="50% 40%" discover={t.heros.discover} ctas={[{ href: whatsappLink(lang), label: e.notify }]} />
 
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
         {upcoming.length === 0 ? (
@@ -40,7 +40,7 @@ export default async function Workshops({ params }: { params: Promise<{ lang: st
               const open = w.reservationsOuvertes && w.price != null;
               return (
                 <li key={w.id} id={w.id} className="scroll-mt-24">
-                  <article className="grid overflow-hidden rounded-[2.5rem_0.4rem_2.5rem_0.4rem] border border-or/50 lg:grid-cols-[1fr_1.15fr]">
+                  <article className="grid overflow-hidden verre rounded-[2.5rem] lg:grid-cols-[1fr_1.15fr]">
                     {w.photo && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <span data-r="mask" className="block h-full"><img src={w.photo} alt={w.title[lang]} className="aspect-[4/3] h-full w-full max-w-full object-cover lg:aspect-auto" /></span>
@@ -66,7 +66,7 @@ export default async function Workshops({ params }: { params: Promise<{ lang: st
                           <p className="lettrage text-sm text-or-fonce">{e.entriesTitle}</p>
                           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                             {w.entrees.map((en) => (
-                              <li key={en.id} className="rounded-[1.25rem_0.25rem_1.25rem_0.25rem] border border-or/40 p-4">
+                              <li key={en.id} className="verre rounded-[1.5rem] p-4">
                                 <p className="font-medium">{en.title[lang]}</p>
                                 <p className="mt-1 text-sm text-ardoise">{en.text[lang]}</p>
                                 <p className="mt-2 text-sm text-or-fonce">{e.priceSoon}</p>
@@ -92,7 +92,7 @@ export default async function Workshops({ params }: { params: Promise<{ lang: st
                             <p className="lettrage text-lg text-or-fonce">{e.soon}</p>
                             <p className="text-ardoise">{e.soonText}</p>
                             <div className="flex flex-wrap gap-3">
-                              <a href={site.whatsapp} className="btn btn-marine">{e.notify}</a>
+                              <a href={whatsappLink(lang)} className="btn btn-marine">{e.notify}</a>
                               <a href={site.tiktok} target="_blank" rel="noreferrer" className="btn btn-contour">TikTok</a>
                             </div>
                           </div>

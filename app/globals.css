@@ -250,3 +250,73 @@ h3 {
   [data-r], [data-r="mask"] img { opacity: 1; transform: none; transition: none; }
   .zoom-lent { transition: none; }
 }
+
+/* ───────────── Verre « Liquid Glass » (inspiré du design Apple 2025) ─────────────
+   Matière translucide : flou et saturation de ce qu'il y a derrière, reflet clair en haut,
+   bord lumineux et ombre douce. Lisible sur les photos comme sur le fond nuit. */
+.verre {
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.09)),
+    rgb(15 19 38 / 0.38);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 -1px 1px rgb(255 255 255 / 0.06),
+    0 12px 36px -12px rgb(0 0 0 / 0.55);
+}
+.verre-fort {
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 50%, rgb(255 255 255 / 0.08)),
+    rgb(9 12 25 / 0.72);
+}
+
+/* Boutons en capsule de verre */
+.btn {
+  border-width: 1px;
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  transition: background 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease), box-shadow 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-marine, .btn-or {
+  background: linear-gradient(180deg, rgb(242 228 194 / 0.98), rgb(196 162 102 / 0.95) 55%, rgb(176 140 82 / 0.95));
+  border-color: rgb(255 244 214 / 0.7);
+  color: var(--color-nuit);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -2px 4px rgb(120 90 40 / 0.25), 0 10px 26px -10px rgb(196 162 102 / 0.7);
+}
+.btn-marine:hover:not(:disabled), .btn-or:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgb(250 240 214), rgb(216 187 132) 55%, rgb(196 162 102));
+  border-color: rgb(255 248 226 / 0.9);
+}
+.btn-contour {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));
+  border-color: rgb(255 255 255 / 0.28);
+  color: var(--color-ivoire);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 26px -12px rgb(0 0 0 / 0.5);
+}
+.btn-contour:hover:not(:disabled) {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1));
+  border-color: rgb(255 255 255 / 0.45);
+  color: var(--color-ivoire);
+}
+
+/* Champs de formulaire en verre clair */
+.verre input:not([type="checkbox"]):not([type="radio"]),
+.verre select,
+.verre textarea {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.18);
+  border-radius: 1rem;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .verre { background: rgb(15 19 38 / 0.92); }
+}
+header[data-plein="true"] > .verre {
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 50%, rgb(255 255 255 / 0.08)),
+    rgb(9 12 25 / 0.72);
+}
