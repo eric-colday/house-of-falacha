@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { CartProvider } from "@/components/Cart";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LangProvider } from "@/components/Lang";
@@ -44,12 +43,10 @@ export default async function RootLayout({ children, params }: { children: React
       </head>
       <body>
         <LangProvider lang={lang}>
-          <CartProvider>
             <Header lang={lang} />
             <main>{children}</main>
             <Footer lang={lang} />
             <Reveal />
-          </CartProvider>
         </LangProvider>
       </body>
     </html>

@@ -1,7 +1,5 @@
 {
-  "currency": "eur",
-  "_aide": "boutiqueOuverte : passer à true quand David a fixé les prix et les stocks (seuls articles pour l'instant : t-shirts noir, blanc, rose, tailles XS à XXL). Prix en centimes. Un événement s'ouvre à la réservation avec reservationsOuvertes: true + price + capacity. Chaque texte a ses versions fr, it et en.",
-  "boutiqueOuverte": false,
+  "_aide": "Vitrine seulement : aucune vente sur le site. Les ventes (billets du workshop, puis merch) passeront par un bloc Weezevent ou WeBillet : mettre son lien dans « billetterie ». Chaque texte a ses versions fr, it et en.",
   "products": [
     {
       "id": "tshirt-hof-noir",
@@ -20,18 +18,17 @@
         "it": "La maglietta della casa, loto dorato ricamato sul petto.",
         "en": "The house t-shirt, golden lotus embroidered on the chest."
       },
-      "price": 2500,
       "color": "#111111",
       "visual": "tshirt",
       "photo": "/galerie/equipe-tshirt-falacha.jpg",
-      "stock": {
-        "XS": 0,
-        "S": 0,
-        "M": 0,
-        "L": 0,
-        "XL": 0,
-        "XXL": 0
-      }
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
     },
     {
       "id": "tshirt-hof-blanc",
@@ -50,18 +47,17 @@
         "it": "Vestibilità ampia, loto dorato sul petto.",
         "en": "Relaxed fit, golden lotus on the chest."
       },
-      "price": 2500,
       "color": "#ffffff",
       "visual": "tshirt",
       "photo": "/galerie/coach-en-action.jpg",
-      "stock": {
-        "XS": 0,
-        "S": 0,
-        "M": 0,
-        "L": 0,
-        "XL": 0,
-        "XXL": 0
-      }
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
     },
     {
       "id": "tshirt-hof-rose",
@@ -80,18 +76,17 @@
         "it": "Il rosa della casa, loto dorato sul petto.",
         "en": "The house pink, golden lotus on the chest."
       },
-      "price": 2500,
       "color": "#e0245e",
       "visual": "tshirt",
       "photo": "/galerie/orphelinat-equipe.jpg",
-      "stock": {
-        "XS": 0,
-        "S": 0,
-        "M": 0,
-        "L": 0,
-        "XL": 0,
-        "XXL": 0
-      }
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
     }
   ],
   "workshops": [
@@ -116,9 +111,6 @@
         "en": "All levels"
       },
       "photo": "/galerie/battle-afro-urban.jpg",
-      "reservationsOuvertes": false,
-      "price": null,
-      "capacity": null,
       "entrees": [
         {
           "id": "battle",
@@ -146,7 +138,8 @@
             "en": "You come to enjoy the event and the vibe."
           }
         }
-      ]
+      ],
+      "billetterie": null
     }
   ]
 }

@@ -3,7 +3,7 @@ import { Hero } from "@/components/Hero";
 import { Lotus } from "@/components/Logo";
 import { ProductVisual } from "@/components/ProductVisual";
 import { TikTokFeed } from "@/components/TikTokFeed";
-import { boutiqueOuverte, formatDate, formatPrice, products, workshops } from "@/lib/catalog";
+import { formatDate, products, workshops } from "@/lib/catalog";
 import { partners, photosMaison, site, whatsappLink } from "@/lib/content";
 import { getDict, isLang, l, locale } from "@/lib/i18n";
 
@@ -130,18 +130,15 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <Titre lignes={h.merchTitle} />
           <a href={l(lang, "/boutique")} className="btn btn-contour">{h.merchCta}</a>
         </div>
-        {!boutiqueOuverte && <p className="mt-6 max-w-xl text-lg text-ardoise">{h.merchText}</p>}
+        <p className="mt-6 max-w-xl text-lg text-ardoise">{h.merchText}</p>
         <div className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-3">
           {products.slice(0, 4).map((p) => (
             <a key={p.id} href={l(lang, "/boutique")} data-r="" className="group block sm:nth-2:mt-16">
               <div className="relative overflow-hidden rounded-[2rem_0.25rem_2rem_0.25rem] border border-or/40">
                 <ProductVisual visual={p.visual} color={p.color} photo={p.photo} />
-                {!boutiqueOuverte && (
-                  <span className="absolute left-3 top-3 rounded-full bg-or px-3 py-1 text-xs font-medium text-nuit">{t.common.soon}</span>
-                )}
+                <span className="absolute left-3 top-3 rounded-full bg-or px-3 py-1 text-xs font-medium text-nuit">{t.common.soon}</span>
               </div>
               <span className="mt-4 block font-medium group-hover:text-or-fonce">{p.name[lang]}</span>
-              {boutiqueOuverte && <span className="text-or-fonce">{formatPrice(p.price, lang)}</span>}
             </a>
           ))}
         </div>

@@ -55,7 +55,7 @@ export function Reveal() {
     };
 
     marque(document);
-    // La galerie et le panier changent leur contenu après coup : on marque aussi les nouveaux blocs.
+    // La galerie change leur contenu après coup : on marque aussi les nouveaux blocs.
     const mo = new MutationObserver((muts) => {
       for (const m of muts) m.addedNodes.forEach((n) => n instanceof HTMLElement && marque(n.parentElement ?? n));
     });

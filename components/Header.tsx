@@ -1,4 +1,3 @@
-import { CartLink } from "./Cart";
 import { HeaderShell } from "./HeaderShell";
 import { LangSwitch } from "./Lang";
 import { getDict, l, type Lang } from "@/lib/i18n";
@@ -30,14 +29,12 @@ export function Header({ lang }: { lang: Lang }) {
             </a>
           ))}
           <LangSwitch />
-          <CartLink />
         </nav>
 
         <div className="flex items-center gap-2 xl:hidden">
           <div className="hidden sm:block">
             <LangSwitch />
           </div>
-          <CartLink />
           <details className="relative">
             <summary className="btn btn-contour cursor-pointer list-none px-4 py-2">{t.common.menu}</summary>
             <div className="verre verre-fort absolute right-0 mt-3 w-64 overflow-hidden rounded-[1.75rem] py-2">

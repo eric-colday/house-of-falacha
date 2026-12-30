@@ -4,15 +4,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "stripe:sync": "node --env-file=.env.local scripts/stripe-sync.mjs"
+    "start": "next start"
   },
   "dependencies": {
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "server-only": "^0.0.1",
-    "stripe": "^23.1.0"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

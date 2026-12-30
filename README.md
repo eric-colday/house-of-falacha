@@ -1,11 +1,10 @@
 # House of Falacha — site web
 
-Next.js 16 + Tailwind CSS 4 + Stripe + HubSpot. Site de H.O.F Academy (Reggio Emilia), construit à partir du brief audio de David (`brief-david-transcription.txt`) et de son TikTok.
+Next.js 16 + Tailwind CSS 4 + HubSpot. Site de H.O.F Academy (Reggio Emilia), construit à partir du brief audio de David (`brief-david-transcription.txt`) et de son TikTok.
 
 ## Ce que fait le site
-- **Workshops** (`/workshops`) : réservation des places en ligne, places restantes affichées, paiement Stripe. L'e-mail Stripe sert de billet.
-- **Boutique** (`/boutique`) : t-shirts (par taille) et accessoires, stock affiché, panier, paiement Stripe.
-  **Pas de livraison** : retrait sur place le jour de l'événement.
+- **Workshops** (`/workshops`) : infos de l'événement. Billetterie externe à venir (Weezevent ou WeBillet) : mettre son lien dans `billetterie` (`data/catalog.json`), un bouton « Réserver ma place » apparaît.
+- **Boutique** (`/boutique`) : vitrine des t-shirts (couleurs, tailles), « bientôt disponible ». Aucune vente sur le site : le merch passera aussi par le bloc de billetterie externe.
 - **Cours perso** (`/cours-perso`) : demande de cours de danse / fitness dans une ville, envoyée dans HubSpot.
 - **TikTok** : les dernières vidéos de @house.of.falacha s'affichent automatiquement sur l'accueil.
 
@@ -16,17 +15,6 @@ cp .env.example .env.local   # puis remplir les clés
 npm run dev                  # http://localhost:3000
 ```
 Sans clés, le site tourne en **mode démo** : le stock vient de `data/catalog.json`, le bouton de paiement affiche un message, et les demandes de cours perso s'écrivent dans la console.
-
-## Brancher Stripe
-1. Créer le compte Stripe de David (commissions : voir https://stripe.com/it/pricing).
-2. Mettre `STRIPE_SECRET_KEY` dans `.env.local` (clé de test `sk_test_…` d'abord).
-3. `npm run stripe:sync` crée un produit Stripe par taille et par workshop, avec le stock de départ.
-   `npm run stripe:sync -- --reset` remet le stock aux valeurs du catalogue.
-4. Webhook : Stripe → Développeurs → Webhooks → `https://<domaine>/api/webhooks/stripe`, événement `checkout.session.completed`.
-   Copier le secret dans `STRIPE_WEBHOOK_SECRET`. En local : `stripe listen --forward-to localhost:3000/api/webhooks/stripe`.
-
-Le stock vit dans Stripe (métadonnée `stock` de chaque produit) : pas de base de données à gérer.
-Pour réapprovisionner : modifier la métadonnée dans le tableau de bord Stripe, ou `data/catalog.json` puis `--reset`.
 
 ## Brancher HubSpot
 Créer un formulaire HubSpot avec les champs `firstname`, `lastname`, `email`, `phone`, `city`, `message`,
@@ -45,13 +33,11 @@ Les adresses sont traduites (table `routes` de `lib/i18n.ts`) :
 | Cours perso | `/fr/cours-perso` | `/it/lezioni-private` | `/en/private-classes` |
 | Galerie | `/fr/galerie` | `/it/galleria` | `/en/gallery` |
 | À propos | `/fr/a-propos` | `/it/chi-siamo` | `/en/about` |
-| Panier | `/fr/panier` | `/it/carrello` | `/en/cart` |
-| Merci | `/fr/merci` | `/it/grazie` | `/en/thank-you` |
 
 Les fichiers restent dans `app/[lang]/<nom français>/` : `next.config.ts` réécrit les adresses traduites vers eux et redirige (308) une adresse non traduite, par exemple `/en/boutique` → `/en/shop`. Dans le code, toujours construire les liens avec `l(lang, "/boutique")`.
 
 ## Pages
-Accueil, Workshops, Boutique, Cours perso, Galerie, À propos, Panier, Merci — dans chaque langue (voir le tableau ci-dessus).
+Accueil, Workshops, Boutique, Cours perso, Galerie, À propos — dans chaque langue (voir le tableau ci-dessus).
 
 ## Galerie
 - Vidéos TikTok : `data/galerie.json` → `tiktok`. Pour en ajouter une, copie l'identifiant à la fin de l'adresse (`…/video/7700908810659056929`), un titre, un thème et la date. Elles se lisent directement sur le site avec le lecteur officiel TikTok.
@@ -60,7 +46,7 @@ Accueil, Workshops, Boutique, Cours perso, Galerie, À propos, Panier, Merci —
 ## Modifier le contenu
 - Produits, prix (en centimes), stock de départ, dates de workshops : `data/catalog.json`.
 - Coordonnées, équipe, sponsors, photos clés : `lib/content.ts`.
-- Ouvrir la boutique : `"boutiqueOuverte": true` dans `data/catalog.json` (avec les vrais prix et stocks).
+- Ouvrir la billetterie : mettre le lien Weezevent / WeBillet dans `billetterie` du workshop (`data/catalog.json`).
 - Ouvrir les réservations d'un événement : `"reservationsOuvertes": true`, `price` (centimes) et `capacity`.
 
 ## Reçu de David (30 oct. 2026, WhatsApp)
@@ -84,8 +70,10 @@ Accueil, Workshops, Boutique, Cours perso, Galerie, À propos, Panier, Merci —
 - Tous les liens WhatsApp ouvrent la discussion avec un message déjà écrit, dans la langue de la page (`whatsappLink` dans `lib/content.ts`).
 - Style « verre » inspiré du design Apple 2025 (Liquid Glass) : en-tête en capsule flottante, boutons, sélecteur de langue, menu, cartes et formulaire (classe `.verre` dans `app/globals.css`).
 
+## Décision du 30 déc. 2026
+- Panier, paiement Stripe et gestion du stock retirés du site. Les ventes passeront par un bloc Weezevent ou WeBillet intégré plus tard. Les anciennes adresses du panier redirigent vers la boutique.
+
 ## À compléter avec David
-- Prix et stock de chaque t-shirt (dans `data/catalog.json`, puis `boutiqueOuverte: true`).
+- Lien (ou bloc à intégrer) de la billetterie Weezevent ou WeBillet, pour les billets puis le merch.
 - Prix de chaque entrée du workshop et nombre de places (pour ouvrir les réservations ; aujourd'hui une seule réservation par événement, les deux types d'entrée demanderont deux billets dans le code).
-- Créer le compte Stripe avec sibafeuedavid@gmail.com et brancher les clés sur Vercel.
 - Validation du texte À propos.

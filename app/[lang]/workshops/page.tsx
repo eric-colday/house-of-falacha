@@ -2,13 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/Hero";
 import { Lotus } from "@/components/Logo";
-import { ReserveWorkshop } from "@/components/ReserveWorkshop";
-import { formatDate, formatPrice, workshopSku, workshops } from "@/lib/catalog";
+import { formatDate, workshops } from "@/lib/catalog";
 import { site, whatsappLink } from "@/lib/content";
 import { getDict, isLang, l, locale } from "@/lib/i18n";
-import { getStock } from "@/lib/stock";
-
-export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -20,7 +16,6 @@ export default async function Workshops({ params }: { params: Promise<{ lang: st
   if (!isLang(lang)) notFound();
   const t = getDict(lang);
   const e = t.events;
-  const stock = await getStock();
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = workshops.filter((w) => w.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 
@@ -34,10 +29,8 @@ export default async function Workshops({ params }: { params: Promise<{ lang: st
         ) : (
           <ul className="space-y-10">
             {upcoming.map((w) => {
-              const sku = workshopSku(w.id);
-              const remaining = stock[sku] ?? 0;
               const d = new Date(`${w.date}T12:00:00`);
-              const open = w.reservationsOuvertes && w.price != null;
+              const billetterie = w.billetterie;
               return (
                 <li key={w.id} id={w.id} className="scroll-mt-24">
                   <article className="grid overflow-hidden verre rounded-[2.5rem] lg:grid-cols-[1fr_1.15fr]">
@@ -77,15 +70,10 @@ export default async function Workshops({ params }: { params: Promise<{ lang: st
                       )}
 
                       <div className="couture mt-auto pt-6">
-                        {open ? (
-                          <div className="space-y-4">
-                            <div className="flex items-baseline justify-between">
-                              <span className="text-3xl font-light">{formatPrice(w.price!, lang)} <span className="text-base text-ardoise">{e.perSeat}</span></span>
-                              <span className={`text-sm ${remaining > 0 && remaining <= 10 ? "font-medium text-or-fonce" : "text-ardoise"}`}>
-                                {remaining > 0 ? e.seatsLeft(remaining) : e.full}
-                              </span>
-                            </div>
-                            <ReserveWorkshop sku={sku} remaining={remaining} />
+                        {billetterie ? (
+                          <div className="flex flex-wrap gap-3">
+                            <a href={billetterie} target="_blank" rel="noreferrer" className="btn btn-marine">{e.book}<span aria-hidden className="fleche ml-1">→</span></a>
+                            <a href={whatsappLink(lang)} className="btn btn-contour">WhatsApp</a>
                           </div>
                         ) : (
                           <div className="space-y-4">

@@ -1,16 +1,18 @@
 import catalog from "@/data/catalog.json";
 import { locale, type Lang, type Localized } from "./i18n";
 
+// Vitrine seulement : le site ne vend rien. Les ventes passeront plus tard par un bloc
+// de billetterie externe (Weezevent ou WeBillet), dont le lien se met dans « billetterie ».
+
 export type Product = {
   id: string;
   name: Localized;
   category: Localized;
   description: Localized;
-  price: number;
   color: string;
   visual: string;
   photo?: string;
-  stock: Record<string, number>;
+  sizes: string[];
 };
 
 export type Workshop = {
@@ -24,60 +26,12 @@ export type Workshop = {
   photo?: string;
   /** Types d'entrée (battle, spectateur…), prix à venir. */
   entrees?: { id: string; title: Localized; text: Localized }[];
-  reservationsOuvertes: boolean;
-  price: number | null;
-  capacity: number | null;
+  /** Lien de la billetterie (Weezevent, WeBillet…) quand elle est ouverte. */
+  billetterie: string | null;
 };
 
-export const currency = catalog.currency;
-export const boutiqueOuverte: boolean = catalog.boutiqueOuverte;
 export const products = catalog.products as unknown as Product[];
 export const workshops = catalog.workshops as unknown as Workshop[];
-
-export type Sku = string;
-
-export function productSku(productId: string, variant: string): Sku {
-  return variant === "unique" ? productId : `${productId}--${variant}`;
-}
-
-export function workshopSku(workshopId: string): Sku {
-  return `ws-${workshopId}`;
-}
-
-export type SkuInfo = {
-  sku: Sku;
-  kind: "produit" | "workshop";
-  name: Localized;
-  variant: string;
-  price: number;
-  initialStock: number;
-  date?: string;
-};
-
-/** Articles réellement vendables : boutique ouverte et événements ouverts à la réservation. */
-export function allSkus(): SkuInfo[] {
-  const list: SkuInfo[] = [];
-  if (boutiqueOuverte) {
-    for (const p of products) {
-      for (const [variant, qty] of Object.entries(p.stock)) {
-        list.push({ sku: productSku(p.id, variant), kind: "produit", name: p.name, variant, price: p.price, initialStock: qty });
-      }
-    }
-  }
-  for (const w of workshops) {
-    if (!w.reservationsOuvertes || w.price == null || w.capacity == null) continue;
-    list.push({ sku: workshopSku(w.id), kind: "workshop", name: w.title, variant: "", price: w.price, initialStock: w.capacity, date: w.date });
-  }
-  return list;
-}
-
-export function findSku(sku: Sku): SkuInfo | undefined {
-  return allSkus().find((s) => s.sku === sku);
-}
-
-export function formatPrice(cents: number, lang: Lang = "fr") {
-  return new Intl.NumberFormat(locale(lang), { style: "currency", currency: currency.toUpperCase() }).format(cents / 100);
-}
 
 /** « Samedi 6 mars 2027 » / « Sabato 6 marzo 2027 » : majuscule sur le premier mot seulement. */
 export function formatDate(iso: string, lang: Lang = "fr") {

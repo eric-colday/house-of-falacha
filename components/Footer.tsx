@@ -24,8 +24,8 @@ export function Footer({ lang }: { lang: Lang }) {
         </div>
         <div className="space-y-2 text-ivoire/70">
           <p className="lettrage text-sm text-or-clair">{t.common.orders}</p>
-          <p>{t.common.stripe}</p>
-          <p>{t.common.retrait}</p>
+          <p>{t.common.reseaux}</p>
+          <p>{t.common.enLigne}</p>
           <p className="pt-3 text-sm text-ivoire/50">{t.common.photoCredit}</p>
         </div>
       </div>
