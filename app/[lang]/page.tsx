@@ -204,9 +204,15 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       {/* CONTACT */}
       <section id="contact" className="scroll-mt-16 border-t border-or/40 bg-lin">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.4fr] md:items-center md:py-24">
-          <Titre lignes={h.contactTitle} />
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-16 md:py-24">
+          {/* Photo envoyée par David (1er janv. 2027) */}
+          <span data-r="mask" className="block overflow-hidden rounded-[2.5rem] border border-white/15 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.7)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/galerie/contact.jpg" alt="" loading="lazy" width={768} height={1024} className="aspect-[4/5] w-full max-w-full object-cover object-[50%_30%]" />
+          </span>
           <div className="min-w-0">
+            <Titre lignes={h.contactTitle} />
+            <div className="mt-8" />
             <p className="text-lg text-ardoise">{h.contactText}</p>
             <a href={whatsappLink(lang)} className="mt-5 block text-[clamp(2rem,5vw,3.6rem)] font-light text-or-fonce hover:text-marine">
               {site.phone}
